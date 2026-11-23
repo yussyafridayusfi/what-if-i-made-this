@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Chart + sentiment tokens. Sentiment is a polarity → diverging pair (blue ↔ red) with a gray midpoint. */
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --page: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --positive: #2a78d6;
+  --neutral: #a3a29b;
+  --negative: #e34948;
+  --bar: #2a78d6;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-1: #1a1a19;
+  --page: #0d0d0d;
+  --text-primary: #f0efec;
+  --text-secondary: #c3c2b7;
+  --text-muted: #898781;
+  --grid: #2c2c2a;
+  --axis: #383835;
+  --positive: #3987e5;
+  --neutral: #6f6e68;
+  --negative: #e66767;
+  --bar: #3987e5;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-black/10 bg-[var(--surface-1)] p-5 dark:border-white/10;
+  }
+
+  .card-title {
+    @apply text-sm font-semibold text-[var(--text-primary)];
+  }
+
+  .muted {
+    color: var(--text-secondary);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-black/10 px-2.5 py-0.5 text-xs font-medium dark:border-white/15;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+
+  .btn-ghost {
+    @apply btn text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-black/10 bg-[var(--surface-1)] px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-white/15;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
