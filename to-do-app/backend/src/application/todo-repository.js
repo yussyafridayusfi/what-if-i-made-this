@@ -1,0 +1,1 @@
+export const TODO_REPOSITORY_METHODS = [ 'findAll' , 'findById', 'create', 'update', 'delete', 'deleteCompleted' ];
